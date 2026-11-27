@@ -22,6 +22,7 @@ import type { Area } from "@crm/shared";
 import { useAccess } from "../../hooks/useAccess";
 import { authClient } from "../../lib/auth-client";
 import { cn } from "../ui/cn";
+import { Logo } from "../ui/Logo";
 
 interface NavItem {
   to: string;
@@ -95,7 +96,7 @@ export function Sidebar() {
   return (
     <aside className="flex min-w-0 flex-col gap-4 bg-ink px-3.5 py-2.5 text-slate-200 md:sticky md:top-0 md:h-dvh md:w-[248px] md:shrink-0 md:py-5">
       <div className="flex min-h-10 items-center gap-2.5 px-2 max-md:pr-0">
-        <span className="flex size-8 items-center justify-center rounded-[9px] bg-brand-soft font-bold text-white">C</span>
+        <Logo size={32} className="shrink-0" />
         <span className="text-[17px] font-bold tracking-tight text-white">CRM</span>
         {current && (
           <span className="min-w-0 truncate text-sm text-slate-400 md:hidden">

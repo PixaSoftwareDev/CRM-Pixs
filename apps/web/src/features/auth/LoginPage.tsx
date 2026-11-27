@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Logo } from "../../components/ui/Logo";
 import { signIn } from "./api";
 import { quickAccess } from "./dev-credentials";
 import { type LoginInput, loginSchema } from "./login-schema";
@@ -39,9 +40,7 @@ export function LoginPage({ notice = null, onSignedIn }: { notice?: string | nul
     <div className="flex min-h-dvh flex-wrap">
       <section className="flex flex-[1_1_420px] flex-col justify-between gap-8 bg-ink p-6 text-white sm:gap-10 sm:p-14">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-[10px] bg-brand-soft font-bold">
-            C
-          </span>
+          <Logo size={36} />
           <span className="text-lg font-bold">CRM</span>
         </div>
         <div>
