@@ -20,6 +20,7 @@ export const taskKeys = {
   all: ["tasks"] as const,
   range: (from: string, to: string) => ["tasks", "range", from, to] as const,
   unscheduled: ["tasks", "unscheduled"] as const,
+  overdue: ["tasks", "overdue"] as const,
   detail: (id: string) => ["tasks", "detail", id] as const,
   types: ["task-types"] as const,
   team: ["team"] as const,
@@ -38,6 +39,10 @@ export const useTasksInRange = (from: string, to: string) =>
 
 export const useUnscheduledTasks = () =>
   useQuery({ queryKey: taskKeys.unscheduled, queryFn: () => api.get<TaskDto[]>("/api/tasks/unscheduled") });
+
+/** Mis tareas de días anteriores que siguen abiertas. */
+export const useOverdueTasks = (enabled = true) =>
+  useQuery({ queryKey: taskKeys.overdue, queryFn: () => api.get<TaskDto[]>("/api/tasks/overdue"), enabled });
 
 export const useTask = (id: string | null) =>
   useQuery({
@@ -64,7 +69,7 @@ export function useMyId(): string {
   return authClient.useSession().data?.user.id ?? "";
 }
 
-function useInvalidateTasks() {
+export function useInvalidateTasks() {
   const qc = useQueryClient();
   return () =>
     Promise.all([

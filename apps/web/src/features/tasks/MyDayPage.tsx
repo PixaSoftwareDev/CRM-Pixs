@@ -13,6 +13,7 @@ import { ErrorBox, Skeleton } from "../../components/ui/States";
 import { myDayRoute } from "../../router";
 import { useClientOptions, useMyId, useTasksInRange, useTeam, useUnscheduledTasks } from "./api";
 import { TASK_STATUS, tint } from "./labels";
+import { OverdueButton } from "./OverduePanel";
 import { parseQuickTask } from "./quick-parse";
 import { TaskDialog } from "./TaskDialog";
 import { type TaskDraft, TaskFormDialog } from "./TaskFormDialog";
@@ -117,6 +118,7 @@ export function MyDayPage() {
           <h1 className="basis-full text-[22px] leading-tight font-bold tracking-tight sm:ml-2 sm:basis-auto sm:text-[26px]">{dayTitle(date)}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {!viewingOther && <OverdueButton onOpenTask={setOpenId} onDone={notice.show} />}
           <Chip tone="indigo">{mine.filter(isOpen).length} por hacer</Chip>
           <Chip tone="green">{mine.filter((t) => !isOpen(t)).length} hechas</Chip>
           <label className="flex min-w-0 items-center gap-2 text-sm whitespace-nowrap text-muted max-sm:basis-full">

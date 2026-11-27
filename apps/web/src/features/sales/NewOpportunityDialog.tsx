@@ -1,3 +1,4 @@
+import { PHONE_PREFIX } from "@crm/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -56,7 +57,7 @@ export function NewOpportunityDialog({
       clientId: NEW,
       clientName: "",
       contactName: "",
-      phone: "",
+      phone: PHONE_PREFIX,
       title: "",
       amount: "",
       ownerId: me,

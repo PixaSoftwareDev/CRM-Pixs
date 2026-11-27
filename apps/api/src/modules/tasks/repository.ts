@@ -103,6 +103,22 @@ export async function listUnscheduled(db: DbOrTx): Promise<TaskDto[]> {
   return rows.map(toDto);
 }
 
+/**
+ * Atrasadas de una persona: agendadas para un día anterior a hoy (Argentina) y
+ * todavía abiertas. Las más recientes primero (ayer arriba).
+ */
+export async function listOverdue(db: DbOrTx, assigneeId: string): Promise<TaskDto[]> {
+  const rows = await db.execute<TaskRow>(sql`
+    ${TASK_SELECT}
+    where t.assignee_id = ${assigneeId}
+      and t.archived_at is null
+      and t.status in (${sql.join(BUSY_STATUSES.map((s) => sql`${s}`), sql`, `)})
+      and t.starts_at < ${arMidnight(sql`(now() at time zone ${AR_TZ})::date`)}
+    order by t.starts_at desc
+    limit 200`);
+  return rows.map(toDto);
+}
+
 export async function findTask(db: DbOrTx, id: string): Promise<TaskDto | null> {
   const [row] = await db.execute<TaskRow>(sql`${TASK_SELECT} where t.id = ${id}`);
   return row ? toDto(row) : null;

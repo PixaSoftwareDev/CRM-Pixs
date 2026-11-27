@@ -85,6 +85,7 @@ const comment = (db: DbOrTx, taskId: string, authorId: string, body: string) =>
 
 export const listTasksInRange = (db: Db, q: { from: string; to: string }) => repo.listTasksInRange(db, q.from, q.to);
 export const listUnscheduled = (db: Db) => repo.listUnscheduled(db);
+export const listOverdue = (db: Db, userId: string) => repo.listOverdue(db, userId);
 
 /** Lo que ocupa la agenda de una persona en un día de Argentina (incluye lo que viene del día anterior). */
 export function listBusy(db: Db, q: TaskBusyQuery) {

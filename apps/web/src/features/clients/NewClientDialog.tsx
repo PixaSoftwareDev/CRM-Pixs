@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CLIENT_PRIORITIES, type ClientCreate, clientCreate } from "@crm/shared";
+import { CLIENT_PRIORITIES, PHONE_PREFIX, type ClientCreate, clientCreate } from "@crm/shared";
 import { useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { Button } from "../../components/ui/Button";
@@ -15,7 +15,7 @@ export function NewClientDialog({ open, onClose }: { open: boolean; onClose: () 
   const create = useCreateClient();
   const form = useForm<ClientCreate>({
     resolver: zodResolver(clientCreate),
-    defaultValues: { name: "", taxId: "", phone: "", email: "", priority: "alta", status: "potencial" },
+    defaultValues: { name: "", taxId: "", phone: PHONE_PREFIX, email: "", priority: "alta", status: "potencial" },
   });
   const { errors } = form.formState;
   const serverError = useServerErrors(form, create.error);

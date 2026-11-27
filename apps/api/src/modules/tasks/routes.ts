@@ -20,6 +20,9 @@ export const taskRoutes: FastifyPluginAsyncZod = async (app) => {
 
   app.get("/api/tasks/unscheduled", () => service.listUnscheduled(db));
 
+  /** Atrasadas de quien está logueado: de días anteriores y todavía abiertas. */
+  app.get("/api/tasks/overdue", (req) => service.listOverdue(db, sessionOf(req).user.id));
+
   /** Horarios ocupados de una persona en un día (para ofrecer solo turnos libres). */
   app.get("/api/tasks/busy", { schema: { querystring: taskBusyQuery } }, (req) => service.listBusy(db, req.query));
 

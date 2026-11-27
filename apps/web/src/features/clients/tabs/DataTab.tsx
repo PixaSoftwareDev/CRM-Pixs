@@ -13,6 +13,7 @@ import {
   formatCuit,
   INVOICE_LETTERS,
   TAX_CONDITIONS,
+  PHONE_PREFIX,
 } from "@crm/shared";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -101,7 +102,7 @@ function clientDefaults(c: ClientDetail): ClientUpdate {
     taxId: c.taxId ? formatCuit(c.taxId) : "",
     taxCondition: (c.taxCondition as ClientUpdate["taxCondition"]) ?? null,
     address: c.address ?? "",
-    phone: c.phone ?? "",
+    phone: c.phone ?? PHONE_PREFIX,
     email: c.email ?? "",
     priority: c.priority,
     source: (c.source as ClientUpdate["source"]) ?? null,
@@ -258,7 +259,7 @@ export function ContactsSection({ client }: { client: ClientDetail }) {
 const EMPTY_CONTACT: ContactInput = {
   name: "",
   jobTitle: "",
-  phone: "",
+  phone: PHONE_PREFIX,
   email: "",
   isDecisionMaker: false,
   handlesPayments: false,
@@ -289,7 +290,7 @@ function ContactDialog({
         : {
             name: contact.name,
             jobTitle: contact.jobTitle ?? "",
-            phone: contact.phone ?? "",
+            phone: contact.phone ?? PHONE_PREFIX,
             email: contact.email ?? "",
             isDecisionMaker: contact.isDecisionMaker,
             handlesPayments: contact.handlesPayments,

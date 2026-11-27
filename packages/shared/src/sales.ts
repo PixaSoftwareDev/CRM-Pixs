@@ -3,7 +3,7 @@
  * las tareas (ver tasks service); acá están las acciones explícitas.
  */
 import { z } from "zod";
-import { isValidPhone, PHONE_ERROR } from "./clients";
+import { isBarePhonePrefix, isValidPhone, PHONE_ERROR } from "./clients";
 
 export const STAGE_KEYS = [
   "potencial",
@@ -37,6 +37,8 @@ export const opportunityCreate = z
           .trim()
           .max(40)
           .refine((v) => v === "" || isValidPhone(v), PHONE_ERROR)
+          // Solo el prefijo, sin número = sin teléfono.
+          .transform((v) => (isBarePhonePrefix(v) ? "" : v))
           .optional(),
         email: z.union([z.email({ message: "Email inválido" }), z.literal("")]).optional(),
       })

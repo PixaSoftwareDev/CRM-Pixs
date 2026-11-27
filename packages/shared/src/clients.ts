@@ -43,7 +43,20 @@ export const PHONE_PATTERN = /^\+?[\d\s().\/-]*\d[\d\s().\/-]*(?:\s*(?:int|ext|i
 export const isValidPhone = (v: string) => PHONE_PATTERN.test(v.trim());
 
 export const PHONE_ERROR = "Teléfono inválido: usá números, espacios y + - ( )";
-const phone = optionalText(40).refine((v) => v == null || isValidPhone(v), PHONE_ERROR);
+/** Prefijo con el que arrancan los campos de teléfono (celular de Argentina, listo para WhatsApp). */
+export const PHONE_PREFIX = "+549";
+/** El prefijo solo, sin número: el campo quedó sin completar. */
+export const isBarePhonePrefix = (v: string) => v.replace(/\s/g, "") === PHONE_PREFIX;
+
+/** Vacío o solo el prefijo se guarda como null. */
+const phone = z
+  .string()
+  .trim()
+  .max(40)
+  .transform((v) => (v === "" || isBarePhonePrefix(v) ? null : v))
+  .nullable()
+  .optional()
+  .refine((v) => v == null || isValidPhone(v), PHONE_ERROR);
 
 const cuit = z
   .string()

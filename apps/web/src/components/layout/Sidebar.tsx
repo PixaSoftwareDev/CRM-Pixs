@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { signOut } from "../../features/auth/api";
+import { useOverdueTasks } from "../../features/tasks/api";
 import type { Area } from "@crm/shared";
 import { useAccess } from "../../hooks/useAccess";
 import { authClient } from "../../lib/auth-client";
@@ -74,6 +75,7 @@ export function Sidebar() {
   const { isAdmin, can } = useAccess();
   const name = session?.user.name ?? "";
   const sections = allowedSections(can, isAdmin);
+  const overdue = useOverdueTasks(can("tareas", "read")).data?.length ?? 0;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // En el celular el menú es una barra con un botón que lo despliega (sin scroll de costado).
   const [open, setOpen] = useState(false);
@@ -134,6 +136,15 @@ export function Sidebar() {
               >
                 <Icon size={18} aria-hidden />
                 {label}
+                {to === "/" && overdue > 0 && (
+                  <span
+                    title={`${overdue} ${overdue === 1 ? "tarea atrasada" : "tareas atrasadas"}`}
+                    className="ml-auto rounded-full bg-red-500 px-1.5 text-[11px] leading-[18px] font-bold text-white tabular-nums"
+                  >
+                    {overdue}
+                    <span className="sr-only"> atrasadas</span>
+                  </span>
+                )}
               </Link>
             ))}
           </div>
